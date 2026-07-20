@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Weaviate API Reference — v1.25</title>
+</head>
+<body>
+    <main>
+        <h1>Weaviate API Reference v1.25</h1>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>The Weaviate API provides RESTful and GraphQL interfaces for vector search, object storage, and schema management. All endpoints are accessible at <code>http://localhost:8080/v1</code>.</p>
+        </section>
+
+        <section id="authentication">
+            <h2>Authentication</h2>
+            <p>Authentication is configured at the server level. Supported methods:</p>
+            <ul>
+                <li><strong>Anonymous</strong>: No authentication required</li>
+                <li><strong>API Key</strong>: Pass via <code>Authorization: Bearer &lt;key&gt;</code></li>
+                <li><strong>OIDC</strong>: OpenID Connect for enterprise deployments</li>
+            </ul>
+        </section>
+
+        <section id="objects">
+            <h2>Objects API</h2>
+
+            <h3>Create Object</h3>
+            <pre><code>POST /v1/objects
+{
+    "class": "Document",
+    "properties": {
+        "title": "My Document",
+        "content": "Document text content..."
+    },
+    "vector": [0.1, 0.2, ...]
+}</code></pre>
+
+            <h3>Get Object</h3>
+            <pre><code>GET /v1/objects/{className}/{id}</code></pre>
+
+            <h3>Delete Object</h3>
+            <pre><code>DELETE /v1/objects/{className}/{id}</code></pre>
+        </section>
+
+        <section id="search">
+            <h2>Search API</h2>
+
+            <h3>Vector Search (GraphQL)</h3>
+            <pre><code>{
+  Get {
+    Document(
+      nearVector: {
+        vector: [0.1, 0.2, ...]
+      }
+      limit: 10
+    ) {
+      title
+      content
+      _additional {
+        distance
+      }
+    }
+  }
+}</code></pre>
+
+            <h3>Hybrid Search</h3>
+            <p>Combine vector and keyword search with alpha weighting:</p>
+            <pre><code>{
+  Get {
+    Document(
+      hybrid: {
+        query: "vector databases"
+        alpha: 0.75
+      }
+      limit: 10
+    ) {
+      title
+      content
+    }
+  }
+}</code></pre>
+        </section>
+
+        <section id="batches">
+            <h2>Batch Import</h2>
+            <p>For efficient bulk loading, use the batch endpoint:</p>
+            <pre><code>POST /v1/batch/objects
+[
+    {
+        "class": "Document",
+        "properties": { "title": "Doc 1" }
+    },
+    {
+        "class": "Document",
+        "properties": { "title": "Doc 2" }
+    }
+]</code></pre>
+            <p>Recommended batch size: 50-100 objects per request for optimal throughput.</p>
+        </section>
+    </main>
+</body>
+</html>
