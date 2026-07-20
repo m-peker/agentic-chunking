@@ -6,6 +6,8 @@ A production-grade implementation of **Agentic Chunking**, where an AI agent dyn
 
 ![Agentic Chunking Overview](images/agentic_chunking.png)
 
+> 📖 **Based on:** [Weaviate Blog — Chunking Strategies to Improve LLM RAG Pipeline Performance](https://weaviate.io/blog/chunking-strategies-for-rag)
+
 ---
 
 ## 🧠 Core Concept
@@ -203,7 +205,7 @@ The LLM only activates when heuristic confidence drops below **85%**:
 
 ## 📚 Further Reading
 
-- [Weaviate Blog: Chunking Strategies](https://weaviate.io/blog/chunking-strategies)
+- [Weaviate Blog: Chunking Strategies to Improve LLM RAG Pipeline Performance](https://weaviate.io/blog/chunking-strategies-for-rag)
 - [LangChain Text Splitters](https://python.langchain.com/docs/modules/data_connection/document_transformers/)
 - [LlamaIndex Node Parsers](https://docs.llamaindex.ai/en/stable/module_guides/loading/node_parsers/)
 
